@@ -174,3 +174,53 @@
 
 </body>
 </html>
+<!-- BOOKING FORM START -->
+<h2 style="text-align:center">Book Your Service</h2>
+<form id="bookingForm" style="background:white; padding:20px; border-radius:10px; max-width:500px; margin:20px auto">
+  <label>Name</label>
+  <input type="text" id="name" placeholder="Un name podunga" style="width:100%; padding:10px; margin:8px 0;">
+  <div style="color:red" id="nameError"></div>
+
+  <label>Phone Number</label>
+  <input type="text" id="phone" placeholder="10 digit number" style="width:100%; padding:10px; margin:8px 0;">
+  <div style="color:red" id="phoneError"></div>
+
+  <label>Service</label>
+  <select id="service" style="width:100%; padding:10px; margin:8px 0;">
+    <option value="">Service select pannunga</option>
+    <option>Salon</option>
+    <option>Cleaning</option>
+    <option>Plumbing</option>
+  </select>
+  <div style="color:red" id="serviceError"></div>
+
+  <label>Date</label>
+  <input type="date" id="date" style="width:100%; padding:10px; margin:8px 0;">
+  <div style="color:red" id="dateError"></div>
+
+  <button type="submit" style="background:black; color:white; padding:12px; width:100%; border:none; border-radius:5px">Book Now</button>
+  <p style="color:green; font-weight:bold" id="successMsg"></p>
+</form>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let valid = true;
+  document.getElementById("nameError").innerText = "";
+  document.getElementById("phoneError").innerText = "";
+  document.getElementById("serviceError").innerText = "";
+  document.getElementById("dateError").innerText = "";
+  document.getElementById("successMsg").innerText = "";
+  let name = document.getElementById("name").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let service = document.getElementById("service").value;
+  let date = document.getElementById("date").value;
+  if(name == ""){ document.getElementById("nameError").innerText = "Name podunga, ithu empty ah iruku!"; valid = false; }
+  if(phone.length != 10 || isNaN(phone)){ document.getElementById("phoneError").innerText = "Correct 10 digit phone number podunga!"; valid = false; }
+  if(service == ""){ document.getElementById("serviceError").innerText = "Oru service select pannunga!"; valid = false; }
+  let today = new Date().toISOString().split("T")[0];
+  if(date == "" || date < today){ document.getElementById("dateError").innerText = "Past date book panna mudiyathu, iniki / future date podunga!"; valid = false; }
+  if(valid){ document.getElementById("successMsg").innerText = "Booking Successful! " + name + " - " + service + " on " + date; }
+});
+</script>
+<!-- BOOKING FORM END -->
