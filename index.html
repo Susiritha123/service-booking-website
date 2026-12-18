@@ -1,226 +1,108 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Booking Website</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f4f7fc;
-        }
-
-        header {
-            background: #1746a2;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        nav {
-            background: #102f70;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-        }
-
-        .hero h2 {
-            color: #1746a2;
-            font-size: 32px;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
-
-        .services {
-            padding: 30px;
-            text-align: center;
-        }
-
-        .service-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 25px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            width: 230px;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px #ccc;
-        }
-
-        .card h3 {
-            color: #1746a2;
-            margin-bottom: 12px;
-        }
-
-        button {
-            background: #1746a2;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-
-        button:hover {
-            background: #102f70;
-        }
-
-        footer {
-            background: #102f70;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-        }
-    </style>
+<html>
+<head><title>Service Booking Form - Mock API</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;padding:20px}
+form{background:white;max-width:480px;margin:auto;padding:25px;border-radius:12px}
+input,select{width:100%;padding:10px;margin:6px 0 2px;border:1px solid #ccc;border-radius:8px}
+.error{color:red;font-size:13px;min-height:16px}
+button{background:#2563eb;color:white;border:0;padding:12px;width:100%;border-radius:8px;font-size:16px;margin-top:10px}
+button:disabled{background:#93c5fd}
+#success{display:none;background:#dcfce7;padding:15px;border-radius:8px;margin-top:15px}
+#loading{color:#2563eb;font-size:14px;margin:6px 0}
+</style>
 </head>
-
 <body>
-
-    <header>
-        <h1>Service Booking Website</h1>
-        <p>Book Your Services Easily</p>
-    </header>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <section class="hero" id="home">
-        <h2>Welcome to Our Service Booking Website</h2>
-        <p>Find and book the best services in one place.</p>
-        <button onclick="showMessage()">Book Now</button>
-    </section>
-
-    <section class="services" id="services">
-        <h2>Our Services</h2>
-
-        <div class="service-container">
-
-            <div class="card">
-                <h3>Electrician</h3>
-                <p>Electrical repair and maintenance.</p>
-                <button onclick="bookService('Electrician')">Book Now</button>
-            </div>
-
-            <div class="card">
-                <h3>Plumber</h3>
-                <p>Water pipe and tap repair services.</p>
-                <button onclick="bookService('Plumber')">Book Now</button>
-            </div>
-
-            <div class="card">
-                <h3>Cleaning</h3>
-                <p>Home and office cleaning services.</p>
-                <button onclick="bookService('Cleaning')">Book Now</button>
-            </div>
-
-            <div class="card">
-                <h3>AC Service</h3>
-                <p>AC repair and maintenance services.</p>
-                <button onclick="bookService('AC Service')">Book Now</button>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="services" id="contact">
-        <h2>Contact Us</h2>
-        <p>Email: servicebooking@gmail.com</p>
-    </section>
-
-    <footer>
-        <p>© 2026 Service Booking Website</p>
-    </footer>
-
-    <script>
-        function showMessage() {
-            alert("Welcome! Please select a service.");
-        }
-
-        function bookService(service) {
-            alert("You selected: " + service);
-        }
-    </script>
-
-</body>
-</html>
-<!-- BOOKING FORM START -->
-<h2 style="text-align:center">Book Your Service</h2>
-<form id="bookingForm" style="background:white; padding:20px; border-radius:10px; max-width:500px; margin:20px auto">
-  <label>Name</label>
-  <input type="text" id="name" placeholder="Un name podunga" style="width:100%; padding:10px; margin:8px 0;">
-  <div style="color:red" id="nameError"></div>
-
-  <label>Phone Number</label>
-  <input type="text" id="phone" placeholder="10 digit number" style="width:100%; padding:10px; margin:8px 0;">
-  <div style="color:red" id="phoneError"></div>
-
-  <label>Service</label>
-  <select id="service" style="width:100%; padding:10px; margin:8px 0;">
-    <option value="">Service select pannunga</option>
-    <option>Salon</option>
-    <option>Cleaning</option>
-    <option>Plumbing</option>
-  </select>
-  <div style="color:red" id="serviceError"></div>
-
-  <label>Date</label>
-  <input type="date" id="date" style="width:100%; padding:10px; margin:8px 0;">
-  <div style="color:red" id="dateError"></div>
-
-  <button type="submit" style="background:black; color:white; padding:12px; width:100%; border:none; border-radius:5px">Book Now</button>
-  <p style="color:green; font-weight:bold" id="successMsg"></p>
+<form id="bookingForm" novalidate>
+<h2>Book a Service</h2>
+<p id="loading">Loading services...</p>
+<label>Full Name *</label>
+<input id="name" placeholder="e.g. Keerthika">
+<div class="error" id="nameErr"></div>
+<label>Phone Number *</label>
+<input id="phone" placeholder="10 digit number">
+<div class="error" id="phoneErr"></div>
+<label>Email *</label>
+<input id="email" placeholder="you@example.com">
+<div class="error" id="emailErr"></div>
+<label>Select Service *</label>
+<select id="service">
+<option value="">-- Choose a service --</option>
+</select>
+<div class="error" id="serviceErr"></div>
+<label>Preferred Date *</label>
+<input type="date" id="date">
+<div class="error" id="dateErr"></div>
+<label>Time Slot *</label>
+<select id="slot">
+<option value="">-- Choose slot --</option>
+<option>09:00</option><option>11:00</option><option>15:30</option>
+</select>
+<div class="error" id="slotErr"></div>
+<button type="submit" id="submitBtn">Confirm Booking</button>
+<div id="success"></div>
 </form>
-
 <script>
-document.getElementById("bookingForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  let valid = true;
-  document.getElementById("nameError").innerText = "";
-  document.getElementById("phoneError").innerText = "";
-  document.getElementById("serviceError").innerText = "";
-  document.getElementById("dateError").innerText = "";
-  document.getElementById("successMsg").innerText = "";
-  let name = document.getElementById("name").value.trim();
-  let phone = document.getElementById("phone").value.trim();
-  let service = document.getElementById("service").value;
-  let date = document.getElementById("date").value;
-  if(name == ""){ document.getElementById("nameError").innerText = "Name podunga, ithu empty ah iruku!"; valid = false; }
-  if(phone.length != 10 || isNaN(phone)){ document.getElementById("phoneError").innerText = "Correct 10 digit phone number podunga!"; valid = false; }
-  if(service == ""){ document.getElementById("serviceError").innerText = "Oru service select pannunga!"; valid = false; }
-  let today = new Date().toISOString().split("T")[0];
-  if(date == "" || date < today){ document.getElementById("dateError").innerText = "Past date book panna mudiyathu, iniki / future date podunga!"; valid = false; }
-  if(valid){ document.getElementById("successMsg").innerText = "Booking Successful! " + name + " - " + service + " on " + date; }
+const serviceSelect = document.getElementById('service');
+const loading = document.getElementById('loading');
+async function loadServices(){
+  loading.innerText = 'Loading services...';
+  try{
+    const res = await fetch('services.json');
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : (data.services || data.data || []);
+    list.forEach(s=>{
+      const opt = document.createElement('option');
+      const id = s.id || s.service_id || s.SERVICE_ID || '';
+      const name = s.name || s.service_name || s.SERVICE_NAME || id;
+      const dur = s.duration || s.duration_mins || '';
+      const price = s.price || s.price_inr || '';
+      const time = s.time || s.start_time || '';
+      opt.value = id;
+      opt.textContent = name + (dur ? ' - ' + dur + ' min' : '') + (price ? ' - Rs' + price : '') + (time ? ' - ' + time : '');
+      serviceSelect.appendChild(opt);
+    });
+    loading.innerText = 'Services loaded successfully. Total: ' + list.length;
+  }catch(e){
+    loading.innerText = 'Failed to load services. Check services.json';
+    loading.style.color = 'red';
+  }
+}
+loadServices();
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+e.preventDefault();
+let ok=true;
+const name=document.getElementById('name').value.trim();
+const phone=document.getElementById('phone').value.trim();
+const email=document.getElementById('email').value.trim();
+const service=document.getElementById('service').value;
+const date=document.getElementById('date').value;
+const slot=document.getElementById('slot').value;
+document.getElementById('nameErr').innerText = name ? '' : 'Please enter your full name';
+if(!name) ok=false;
+document.getElementById('phoneErr').innerText = /^[0-9]{10}$/.test(phone) ? '' : 'Phone must be exactly 10 digits';
+if(!/^[0-9]{10}$/.test(phone)) ok=false;
+document.getElementById('emailErr').innerText = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email';
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ok=false;
+document.getElementById('serviceErr').innerText = service ? '' : 'Please select a service';
+if(!service) ok=false;
+document.getElementById('dateErr').innerText = date ? '' : 'Please select a date';
+if(!date) ok=false;
+document.getElementById('slotErr').innerText = slot ? '' : 'Please select a time slot';
+if(!slot) ok=false;
+const s=document.getElementById('success');
+const btn=document.getElementById('submitBtn');
+if(ok){
+  btn.disabled = true;
+  btn.innerText = 'Booking... Loading';
+  setTimeout(function(){
+    btn.disabled = false;
+    btn.innerText = 'Confirm Booking';
+    s.style.display='block';
+    s.innerHTML='<b>Booking Successful!</b><br>Name: '+name+'<br>Phone: '+phone+'<br>Service: '+service+'<br>Date: '+date+'<br>Slot: '+slot+'<br><small>Mock API booking completed</small>';
+  }, 1200);
+} else { s.style.display='none'; }
 });
 </script>
-<!-- BOOKING FORM END -->
+</body>
+</html>
